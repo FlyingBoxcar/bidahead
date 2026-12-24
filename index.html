@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BidAhead: city cleaning contracts in South Orange County</title>
+<meta name="description" content="For cleaning company owners: see which South Orange County city cleaning contracts are ending, what they pay and who has them, months before they go out to bid.">
+<style>
+:root { --bg:#f5f7f4; --card:#fff; --ink:#14201b; --soft:#5a665f; --line:#dde3dd; --main:#0b6148; --dark:#062e22; --tint:#e2f0e7; --warn:#b4400f; --warnbg:#fdeee4; --gold:#f2b33d; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.55 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif; }
+a { color:var(--main); }
+:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+.wrap { max-width:1120px; margin:0 auto; padding:0 20px; }
+h1, h2, h3, p { margin:0; }
+h2 { font-size:36px; line-height:1.12; letter-spacing:-.025em; }
+h3 { font-size:19px; line-height:1.3; }
+.kicker { font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--main); margin-bottom:10px; }
+.button { display:inline-block; font:inherit; font-weight:700; background:var(--gold); color:#1c1404; border:0; border-radius:10px; padding:14px 22px; text-decoration:none; cursor:pointer; }
+.button:hover { background:#ffc65a; }
+.button.ghost { background:transparent; color:#fff; box-shadow:inset 0 0 0 1px rgb(255 255 255 / .4); }
+.button.ghost:hover { background:rgb(255 255 255 / .08); }
+.button.green { background:var(--main); color:#fff; }
+.button.green:hover { background:#084c38; }
+.button.line { background:transparent; color:var(--main); box-shadow:inset 0 0 0 1px var(--main); }
+.button.line:hover { background:var(--tint); }
+
+/* Top */
+.top { background:var(--dark); color:#fff; padding-bottom:72px; }
+header { padding:18px 0; }
+header .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.brand { font-weight:800; font-size:22px; letter-spacing:-.02em; color:#fff; text-decoration:none; }
+.brand span { color:var(--gold); }
+nav { display:flex; align-items:center; gap:24px; }
+nav a { color:#cfe3d9; text-decoration:none; font-size:15px; font-weight:600; }
+nav a:hover { color:#fff; }
+nav .button { padding:9px 16px; font-size:15px; color:#1c1404; }
+.hero { display:grid; grid-template-columns:1fr 1.05fr; gap:48px; align-items:center; padding-top:40px; }
+.tag { display:inline-block; background:rgb(255 255 255 / .1); color:#d9eee3; border-radius:99px; padding:6px 14px; font-size:14px; font-weight:600; margin-bottom:20px; }
+h1 { font-size:52px; line-height:1.04; letter-spacing:-.035em; margin-bottom:20px; }
+h1 em { font-style:normal; color:var(--gold); }
+.lead { font-size:20px; color:#c8dcd2; margin-bottom:28px; max-width:30em; }
+.ctas { display:flex; flex-wrap:wrap; gap:12px; }
+.fine { font-size:14px; color:#9fbcae; margin-top:14px; }
+
+/* App mockup */
+.app { background:var(--card); color:var(--ink); border-radius:16px; box-shadow:0 30px 60px rgb(0 0 0 / .35); overflow:hidden; }
+.bar { display:flex; align-items:center; gap:7px; padding:12px 16px; background:#eef2ee; border-bottom:1px solid var(--line); }
+.bar i { width:11px; height:11px; border-radius:50%; background:#cfd6cf; }
+.bar b { margin-left:10px; font-size:13px; color:var(--soft); font-weight:600; }
+.apphead { display:flex; justify-content:space-between; align-items:baseline; padding:16px 18px 6px; }
+.apphead h3 { font-size:17px; }
+.apphead span { font-size:13px; color:var(--soft); }
+.row { display:grid; grid-template-columns:1fr auto; gap:4px 14px; padding:14px 18px; border-top:1px solid var(--line); }
+.row:first-of-type { border-top:0; }
+.row .what { font-weight:700; font-size:16px; }
+.row .city { color:var(--soft); font-size:14px; }
+.row .pay { font-weight:800; font-size:16px; text-align:right; }
+.row .left { text-align:right; }
+.pill { display:inline-block; font-size:12px; font-weight:700; border-radius:6px; padding:2px 8px; white-space:nowrap; }
+.pill.hot { background:var(--warnbg); color:var(--warn); }
+.pill.cool { background:var(--tint); color:var(--main); }
+.locked { grid-column:1 / -1; font-size:13px; color:var(--soft); display:flex; align-items:center; gap:8px; }
+.locked .blur { filter:blur(4px); user-select:none; color:var(--ink); font-weight:600; }
+.appfoot { padding:12px 18px; background:#f7f9f7; border-top:1px solid var(--line); font-size:13px; color:var(--soft); }
+
+/* Numbers strip */
+.strip { margin-top:-36px; }
+.strip .wrap > div { background:var(--card); border:1px solid var(--line); border-radius:16px; display:grid; grid-template-columns:repeat(4, 1fr); box-shadow:0 10px 30px rgb(6 46 34 / .08); }
+.strip .n { padding:22px; border-left:1px solid var(--line); }
+.strip .n:first-child { border-left:0; }
+.strip strong { display:block; font-size:30px; letter-spacing:-.02em; line-height:1.1; }
+.strip span { color:var(--soft); font-size:15px; }
+
+section { padding:80px 0; }
+.head { max-width:44em; margin-bottom:36px; }
+.head p { color:var(--soft); font-size:19px; margin-top:12px; }
+
+/* Problem vs us */
+.vs { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.vs > div { border-radius:16px; padding:28px; }
+.vs .them { background:#eceeea; }
+.vs .us { background:var(--dark); color:#fff; }
+.vs h3 { margin-bottom:14px; font-size:20px; }
+.vs ul { margin:0; padding:0; list-style:none; display:grid; gap:12px; }
+.vs li { padding-left:30px; position:relative; }
+.vs .them li { color:var(--soft); }
+.vs .them li::before { content:"✕"; position:absolute; left:0; color:#9a6a5a; font-weight:700; }
+.vs .us li { color:#d3e7dc; }
+.vs .us li::before { content:"✓"; position:absolute; left:0; color:var(--gold); font-weight:700; }
+
+/* Features */
+.feats { display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; }
+.feat { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:26px; }
+.icon { width:44px; height:44px; border-radius:12px; background:var(--tint); display:grid; place-items:center; font-size:22px; margin-bottom:16px; }
+.feat p { color:var(--soft); font-size:16px; margin-top:8px; }
+.feat .proof { margin-top:16px; padding-top:14px; border-top:1px dashed var(--line); font-size:14px; color:var(--ink); }
+.feat .proof b { color:var(--main); }
+.soon { display:inline-block; font-size:12px; font-weight:700; background:var(--warnbg); color:var(--warn); border-radius:6px; padding:2px 8px; margin-left:6px; vertical-align:2px; }
+
+/* Contract board */
+.board { background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; }
+.filters { display:flex; flex-wrap:wrap; gap:8px; padding:16px 18px; border-bottom:1px solid var(--line); background:#f9fbf9; }
+.chip { font:inherit; font-size:14px; font-weight:600; border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:99px; padding:7px 14px; cursor:pointer; }
+.chip[aria-pressed="true"] { background:var(--main); border-color:var(--main); color:#fff; }
+.filters .count { margin-left:auto; align-self:center; font-size:14px; color:var(--soft); }
+table { border-collapse:collapse; width:100%; font-size:16px; }
+th, td { text-align:left; padding:13px 18px; border-bottom:1px solid var(--line); vertical-align:middle; }
+tbody tr:last-child td { border-bottom:0; }
+th { color:var(--soft); font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:.05em; }
+td.c { font-weight:700; white-space:nowrap; }
+td.p { white-space:nowrap; }
+td.lk { color:var(--soft); white-space:nowrap; font-size:15px; }
+td.lk::before { content:"\1F512  "; }
+.under { margin-top:14px; color:var(--soft); font-size:15px; }
+
+/* Pricing */
+.prices { display:grid; grid-template-columns:1fr 1.15fr; gap:20px; max-width:840px; }
+.price { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:30px; display:flex; flex-direction:column; gap:16px; }
+.price.main { background:var(--dark); color:#fff; border:0; }
+.price .amount { font-size:46px; font-weight:800; letter-spacing:-.03em; line-height:1; }
+.price .amount small { font-size:17px; font-weight:500; opacity:.7; }
+.price ul { margin:0; padding:0; list-style:none; display:grid; gap:10px; font-size:16px; }
+.price li { padding-left:26px; position:relative; }
+.price li::before { content:"✓"; position:absolute; left:0; font-weight:700; color:var(--main); }
+.price.main li { color:#d3e7dc; }
+.price.main li::before { color:var(--gold); }
+.price .button { margin-top:auto; text-align:center; }
+.math { margin-top:20px; max-width:840px; background:var(--tint); border-radius:14px; padding:18px 22px; font-size:16px; }
+
+/* FAQ + contact */
+.two { display:grid; grid-template-columns:1fr 1fr; gap:48px; }
+details { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin-bottom:10px; }
+summary { cursor:pointer; font-weight:700; }
+details p { margin-top:10px; color:var(--soft); }
+.ryan { background:var(--dark); color:#fff; border-radius:18px; padding:32px; align-self:start; }
+.ryan p { color:#c8dcd2; margin:12px 0 22px; }
+.ryan .ctas { flex-direction:column; }
+.ryan .button { text-align:center; }
+footer { padding:28px 0 40px; color:var(--soft); font-size:14px; border-top:1px solid var(--line); }
+footer p + p { margin-top:6px; }
+
+@media (max-width:900px) {
+  .hero { grid-template-columns:1fr; gap:40px; padding-top:16px; }
+  h1 { font-size:40px; }
+  h2 { font-size:30px; }
+  .feats, .vs, .two { grid-template-columns:1fr; }
+  .strip .wrap > div { grid-template-columns:1fr 1fr; }
+  .strip .n:nth-child(3) { border-left:0; }
+  .strip .n:nth-child(n+3) { border-top:1px solid var(--line); }
+  nav a:not(.button) { display:none; }
+}
+@media (max-width:600px) {
+  section { padding:60px 0; }
+  .lead { font-size:18px; }
+  .prices { grid-template-columns:1fr; }
+  .strip strong { font-size:24px; }
+  .strip .n { padding:16px; }
+  thead { display:none; }
+  table, tbody, tr, td { display:block; }
+  tr { padding:14px 18px; border-bottom:1px solid var(--line); }
+  tbody tr:last-child { border-bottom:0; }
+  td { padding:0; border:0 !important; }
+  td.w { margin-bottom:6px; }
+  td.p, td.e, td.lk { display:inline; font-size:15px; }
+  td.p::after, td.e::after { content:" · "; color:var(--soft); }
+  .filters .count { margin-left:0; width:100%; }
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <header>
+    <div class="wrap">
+      <a class="brand" href="#">Bid<span>Ahead</span></a>
+      <nav>
+        <a href="#contracts">Contracts</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+        <a class="button" href="#pricing">Get a free contract</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap hero">
+    <div>
+      <span class="tag">For commercial cleaning companies in South Orange County</span>
+      <h1>Find out which city contracts are up <em>months before</em> your competitors do.</h1>
+      <p class="lead">BidAhead shows you which city cleaning contracts are ending, what they pay and who has them now, so you're ready to bid when they go out.</p>
+      <div class="ctas">
+        <a class="button" href="#pricing">Get one contract free</a>
+        <a class="button ghost" href="#contracts">See the contract list</a>
+      </div>
+      <p class="fine">No card needed. Real contracts from city records.</p>
+    </div>
+
+    <div class="app" aria-label="Preview of the BidAhead contract list">
+      <div class="bar"><i></i><i></i><i></i><b>BidAhead · Your contracts</b></div>
+      <div class="apphead"><h3>Ending soon</h3><span>South Orange County</span></div>
+      <div class="row">
+        <div><div class="what">City hall, library and rec centers</div><div class="city">Mission Viejo</div></div>
+        <div><div class="pay">$500K+/yr</div><div class="left"><span class="pill hot" data-days>Ends June 30, 2027</span></div></div>
+        <div class="locked">Held by <span class="blur">Hidden Company Inc</span></div>
+      </div>
+      <div class="row">
+        <div><div class="what">Park sites and facilities</div><div class="city">Mission Viejo</div></div>
+        <div><div class="pay">$100K+/yr</div><div class="left"><span class="pill hot" data-days>Ends June 30, 2027</span></div></div>
+        <div class="locked">Held by <span class="blur">Hidden Services LLC</span></div>
+      </div>
+      <div class="row">
+        <div><div class="what">Parks, restrooms and train station</div><div class="city">Laguna Niguel</div></div>
+        <div><div class="pay">$140K/yr</div><div class="left"><span class="pill hot" data-days>Ends June 30, 2027</span></div></div>
+        <div class="locked">Held by <span class="blur">Hidden Solutions</span></div>
+      </div>
+      <div class="appfoot">🔒 Members see the holder, exact price, extension terms and city record.</div>
+    </div>
+  </div>
+</div>
+
+<div class="strip">
+  <div class="wrap">
+    <div>
+      <div class="n"><strong>$1.1M</strong><span>a year ending June 2027</span></div>
+      <div class="n"><strong>$4.1M+</strong><span>a year in contracts tracked</span></div>
+      <div class="n"><strong>13</strong><span>city contracts</span></div>
+      <div class="n"><strong>10</strong><span>cities checked</span></div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Why it matters</p>
+      <h2>By the time a bid is posted, the clock is already running.</h2>
+      <p>Most companies find city jobs on bid sites, often with just a few weeks to walk the sites, price it and do the paperwork. You'll know the year before.</p>
+    </div>
+    <div class="vs">
+      <div class="them">
+        <h3>Waiting for bid sites</h3>
+        <ul>
+          <li>You find out when everyone else does</li>
+          <li>A few weeks to price the job and fill out forms</li>
+          <li>No idea what the city pays now</li>
+          <li>You don't know who you're up against</li>
+        </ul>
+      </div>
+      <div class="us">
+        <h3>With BidAhead</h3>
+        <ul>
+          <li>Know which contracts end up to a year ahead</li>
+          <li>Time to walk the sites and plan your crew</li>
+          <li>See the current price and past bids</li>
+          <li>Know who has it now and who bid last time</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">What you get</p>
+      <h2>Everything you need to go after city work.</h2>
+    </div>
+    <div class="feats">
+      <div class="feat">
+        <div class="icon">📋</div>
+        <h3>Contract list</h3>
+        <p>Every city cleaning contract in your area: who has it, what it pays, when it ends and whether it can be extended.</p>
+        <p class="proof">Example: Laguna Niguel parks, <b>about $140,400 a year</b>, ends June 30, 2027.</p>
+      </div>
+      <div class="feat">
+        <div class="icon">🔔</div>
+        <h3>Alerts</h3>
+        <p>We email you when a city extends a contract, posts a bid, sets a walk-through or picks a winner.</p>
+        <p class="proof">Past bid results too: Laguna Hills got <b>7 bids from $116,940 to $182,664</b> in 2024.</p>
+      </div>
+      <div class="feat">
+        <div class="icon">✅</div>
+        <h3>Bid check <span class="soon">Coming soon</span></h3>
+        <p>Check your bid paperwork before you send it, so you don't get thrown out over a missing form or a wrong total.</p>
+        <p class="proof">Rancho Santa Margarita <b>threw out 3 of 5 bids</b> in 2019 over paperwork.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contracts" style="background:var(--card); border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">The contracts</p>
+      <h2>13 city contracts we're tracking right now.</h2>
+      <p>Aliso Viejo, Dana Point, Irvine, Laguna Beach, Laguna Hills, Laguna Niguel, Laguna Woods, Lake Forest, Mission Viejo and San Juan Capistrano.</p>
+    </div>
+    <div class="board">
+      <div class="filters" role="group" aria-label="Filter contracts">
+        <button class="chip" data-f="all" aria-pressed="true">All</button>
+        <button class="chip" data-f="2027" aria-pressed="false">Ending 2027</button>
+        <button class="chip" data-f="big" aria-pressed="false">Over $500K</button>
+        <span class="count" id="count">13 contracts</span>
+      </div>
+      <table>
+        <thead><tr><th>City</th><th>What gets cleaned</th><th>Yearly price</th><th>Ends</th><th>Held by</th></tr></thead>
+        <tbody id="rows">
+        <tr data-y="2027" data-big><td class="c">Mission Viejo</td><td class="w">City hall, library and rec centers</td><td class="p">Over $500K</td><td class="e"><span class="pill hot">June 30, 2027</span></td><td class="lk">Members</td></tr>
+        <tr data-y="2027"><td class="c">Mission Viejo</td><td class="w">Park sites and other facilities</td><td class="p">$100K–$500K</td><td class="e"><span class="pill hot">June 30, 2027</span></td><td class="lk">Members</td></tr>
+        <tr data-y="2027"><td class="c">Laguna Niguel</td><td class="w">Parks, restrooms and train station</td><td class="p">$100K–$500K</td><td class="e"><span class="pill hot">June 30, 2027</span></td><td class="lk">Members</td></tr>
+        <tr data-y="2027" data-big><td class="c">Irvine</td><td class="w">Special facilities and libraries</td><td class="p">Over $500K</td><td class="e"><span class="pill hot">Mid-2027 (expected)</span></td><td class="lk">Members</td></tr>
+        <tr data-y="2027" data-big><td class="c">Irvine</td><td class="w">Neighborhood and community parks</td><td class="p">Over $500K</td><td class="e"><span class="pill hot">Mid-2027 (expected)</span></td><td class="lk">Members</td></tr>
+        <tr data-big><td class="c">Irvine</td><td class="w">Civic Center and Public Safety</td><td class="p">Over $500K</td><td class="e">Checking</td><td class="lk">Members</td></tr>
+        <tr><td class="c">Laguna Niguel</td><td class="w">Citywide buildings</td><td class="p">$100K–$500K</td><td class="e"><span class="pill cool">June 30, 2028</span></td><td class="lk">Members</td></tr>
+        <tr><td class="c">Laguna Beach</td><td class="w">City facilities</td><td class="p">$100K–$500K</td><td class="e"><span class="pill cool">June 30, 2028</span></td><td class="lk">Members</td></tr>
+        <tr><td class="c">Aliso Viejo</td><td class="w">City hall, community center, pool and parks</td><td class="p">$100K–$500K</td><td class="e"><span class="pill cool">June 30, 2028</span></td><td class="lk">Members</td></tr>
+        <tr><td class="c">Laguna Hills</td><td class="w">Community Center</td><td class="p">$100K–$500K</td><td class="e"><span class="pill cool">2029 or later</span></td><td class="lk">Members</td></tr>
+        <tr><td class="c">Laguna Woods</td><td class="w">City hall and library</td><td class="p">Under $100K</td><td class="e">Checking</td><td class="lk">Members</td></tr>
+        <tr><td class="c">Lake Forest</td><td class="w">Sports Park and Recreation Center</td><td class="p">Checking</td><td class="e">Checking</td><td class="lk">Members</td></tr>
+        <tr><td class="c">Dana Point</td><td class="w">City facilities</td><td class="p">Checking</td><td class="e">Checking</td><td class="lk">Members</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="under">"Checking" means not confirmed from city records yet. Cities can extend a contract instead of putting it out to bid; we tell members which way it goes.</p>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Pricing</p>
+      <h2>Try one contract free.</h2>
+      <p>Pick a contract from the list. We'll send you everything on it. If it's useful, join for the rest.</p>
+    </div>
+    <div class="prices">
+      <div class="price">
+        <h3>Free sample</h3>
+        <p class="amount">$0</p>
+        <ul>
+          <li>Full details on one contract</li>
+          <li>Holder, exact price, end date</li>
+          <li>The city record it came from</li>
+        </ul>
+        <a class="button line" href="mailto:ryan.ddromgoole@gmail.com?subject=Free%20contract%20sample&amp;body=Hi%20Ryan%2C%0A%0AI'd%20like%20the%20free%20contract%20sample.%0A%0AContract%20I%20want%3A%20%0ACompany%3A%20%0APhone%3A%20">Get my free contract</a>
+      </div>
+      <div class="price main">
+        <h3>Full access</h3>
+        <p class="amount">$300 <small>/ month</small></p>
+        <ul>
+          <li>All 13 contracts, with new ones as we find them</li>
+          <li>Alerts when contracts change or go out to bid</li>
+          <li>Past bids and prices</li>
+          <li>Bid check when it's ready</li>
+          <li>Cancel any time, no cut of what you win</li>
+        </ul>
+        <a class="button" href="mailto:ryan.ddromgoole@gmail.com?subject=BidAhead%20full%20access&amp;body=Hi%20Ryan%2C%0A%0AI'm%20interested%20in%20full%20access.%0A%0ACompany%3A%20%0APhone%3A%20">Get full access</a>
+      </div>
+    </div>
+    <p class="math"><b>The math:</b> BidAhead is $3,600 a year. Win one $140,000-a-year contract and that covers it 38 times over.</p>
+  </div>
+</section>
+
+<section id="contact" style="background:var(--card); border-top:1px solid var(--line)">
+  <div class="wrap two">
+    <div>
+      <p class="kicker">Questions</p>
+      <h2 style="margin-bottom:24px">Owners usually ask</h2>
+      <details>
+        <summary>Where does the information come from?</summary>
+        <p>Public city records: council agendas, staff reports, minutes, budgets and bid results. Every contract links to its source.</p>
+      </details>
+      <details>
+        <summary>Does an ending contract always go out to bid?</summary>
+        <p>No. Cities often extend instead. We follow each one and tell you which way it goes.</p>
+      </details>
+      <details>
+        <summary>Can't I find this myself?</summary>
+        <p>Yes, it's all public. But it's buried in hundreds of pages per city and keeps changing. We read it so you can run your business.</p>
+      </details>
+      <details>
+        <summary>Are you connected to any city?</summary>
+        <p>No. BidAhead is independent.</p>
+      </details>
+    </div>
+    <div class="ryan">
+      <h3 style="font-size:24px">Talk to Ryan</h3>
+      <p>I'm in Aliso Viejo and I track these contracts myself. Call or email and I'll tell you what's coming up in your cities.</p>
+      <div class="ctas">
+        <a class="button" href="tel:+16577846622">Call 657-784-6622</a>
+        <a class="button ghost" href="mailto:ryan.ddromgoole@gmail.com">ryan.ddromgoole@gmail.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>BidAhead is independent and not part of any city or government agency.</p>
+    <p>Contract details come from public records and can change. Always confirm dates and terms with the city before you bid.</p>
+  </div>
+</footer>
+
+<script>
+// Days left until June 30, 2027 on the preview card
+const end = new Date(2027, 5, 30), now = new Date();
+const days = Math.ceil((end - now) / 864e5);
+if (days > 0) document.querySelectorAll('[data-days]').forEach(el => el.textContent = days + ' days left');
+
+// Contract filters
+const chips = document.querySelectorAll('.chip'), rows = document.querySelectorAll('#rows tr'), count = document.getElementById('count');
+chips.forEach(chip => chip.addEventListener('click', () => {
+  chips.forEach(c => c.setAttribute('aria-pressed', c === chip));
+  const f = chip.dataset.f; let n = 0;
+  rows.forEach(r => {
+    const show = f === 'all' || (f === '2027' && r.dataset.y === '2027') || (f === 'big' && r.hasAttribute('data-big'));
+    r.hidden = !show; if (show) n++;
+  });
+  count.textContent = n + (n === 1 ? ' contract' : ' contracts');
+}));
+</script>
+</body>
+</html>
