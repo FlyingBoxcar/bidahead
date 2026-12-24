@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cleaning Bids</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header>
+  <strong class="brand">Cleaning Bids</strong>
+  <nav aria-label="Pages">
+    <a href="#bids">Open bids</a><a href="#local">Orange County</a><a href="#ending">Ending soon</a><a href="#prices">Past prices</a><a href="#price">What to bid</a><a href="#customers">Customers</a>
+  </nav>
+</header>
+<main>
+  <p id="note" class="note" role="status" hidden></p>
+  <div class="top">
+    <div><h1 id="title"></h1><p id="about" class="soft"></p></div>
+    <select id="state" aria-label="State"></select>
+    <button id="add" hidden>Add a company</button>
+  </div>
+  <div id="summary" class="summary"></div>
+  <div id="list"></div>
+  <footer>
+    <p><span id="updated"></span> <button class="link" id="update">Check again now</button></p>
+    <p>Only has federal jobs so far, from SAM.gov and USAspending.gov. City, county and school bids aren't in here yet. Always read the full listing before bidding, because dates and rules change.</p>
+  </footer>
+</main>
+
+<dialog id="edit">
+  <form id="form">
+    <h2 id="editTitle">Add a company</h2>
+    <label>Company name <input name="name" maxlength="80" required autocomplete="off"></label>
+    <div class="pair">
+      <label>Person to talk to <input name="person" maxlength="60" autocomplete="off"></label>
+      <label>Phone <input name="phone" maxlength="40" inputmode="tel" autocomplete="off"></label>
+    </div>
+    <label>Email <input name="email" type="email" maxlength="200" autocomplete="off"></label>
+    <label>State they work in <select name="state"></select></label>
+    <fieldset><legend>Check what's true for them</legend><div id="traits"></div></fieldset>
+    <label>Notes <textarea name="notes" maxlength="2000" rows="3"></textarea></label>
+    <p class="error" id="formError" role="alert" hidden></p>
+    <div class="buttons"><button>Save</button><button type="button" class="plain" data-close>Cancel</button></div>
+  </form>
+</dialog>
+
+<dialog id="email">
+  <h2>Email for <span id="emailFor"></span></h2>
+  <label>Your name <input id="myName" maxlength="60" autocomplete="name"></label>
+  <label>Subject <input id="subject"></label>
+  <label>Message <textarea id="message" rows="16"></textarea></label>
+  <p class="soft" id="emailNote" role="status">Read it over before you send it.</p>
+  <div class="buttons"><button id="copy">Copy message</button><a class="button plain" id="open">Open in email app</a><button type="button" class="plain" data-close>Close</button></div>
+</dialog>
+</body>
+</html>
