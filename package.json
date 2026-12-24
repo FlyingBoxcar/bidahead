@@ -1,0 +1,1 @@
+{ "name": "bidahead-site", "private": true, "scripts": { "start": "node server.js" }, "engines": { "node": ">=20" } }
