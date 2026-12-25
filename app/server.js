@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { db, info, status, update } from "./update.js";
 import { STATES } from "./places.js";
 import { estimate, PLACES } from "./price.js";
+import { CITIES, hits, NOT_YET, watchDaily } from "./watch.js";
 
 const PORT = Number(process.env.PORT) || 4400, HOST = "127.0.0.1"; // only this computer
 db.exec("CREATE TABLE IF NOT EXISTS customers (id TEXT PRIMARY KEY, data TEXT NOT NULL)");
@@ -28,7 +29,8 @@ function getData() {
   const bids = all("bids").filter((b) => b.due > Date.now()).sort((a, b) => a.due - b.due)
     .map((b) => ({ ...b, nearby: b.states.length === 1 ? middle(byState.get(b.states[0]) ?? []) : null }));
   const ending = contracts.filter((c) => c.last >= today() && c.last <= inDays(365) && c.total >= 2500).sort((a, b) => a.last.localeCompare(b.last));
-  return { states: STATES, places: PLACES, local, bids, ending, updated: Number(info("bidsUpdated")) || null, status };
+  const watch = { hits: hits(), cities: CITIES.map((c) => c.city), notYet: NOT_YET, checked: info("watchChecked") };
+  return { states: STATES, places: PLACES, local, watch, bids, ending, updated: Number(info("bidsUpdated")) || null, status };
 }
 function getPrices(state) {
   const list = all("contracts").filter((c) => fair(c) && c.perYear && (!state || c.state === state)).sort((a, b) => b.start.localeCompare(a.start));
@@ -94,4 +96,4 @@ const server = createServer(async (req, res) => {
   }
 });
 server.listen(PORT, HOST, () => console.log(`Cleaning Bids is at http://localhost:${PORT}`));
-if (!process.env.NO_UPDATE) { update(); setInterval(update, 3600e3).unref(); }
+if (!process.env.NO_UPDATE) { update(); watchDaily(); setInterval(() => { update(); watchDaily(); }, 3600e3).unref(); }

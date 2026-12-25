@@ -13,7 +13,7 @@ db.exec(`
   CREATE TABLE IF NOT EXISTS info (name TEXT PRIMARY KEY, value TEXT NOT NULL);
 `);
 export const info = (name) => db.prepare("SELECT value FROM info WHERE name = ?").get(name)?.value ?? null;
-const setInfo = (name, value) => db.prepare("INSERT OR REPLACE INTO info VALUES (?, ?)").run(name, String(value));
+export const setInfo = (name, value) => db.prepare("INSERT OR REPLACE INTO info VALUES (?, ?)").run(name, String(value));
 export const status = { busy: false, message: "", problem: "" };
 
 async function updateBids() {

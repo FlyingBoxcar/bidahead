@@ -80,6 +80,21 @@ function localCard(j) {
       make("p", { className: "links" }, make("span", { textContent: j.company ? `${j.company} has it` : "Winner not known" }), outside(j.link, "City paper"))));
 }
 
+// What the watcher found on city council agendas
+function watchCard(h) {
+  return make("article", { className: "card" },
+    make("div", {}, make("h3", { textContent: h.city }), make("p", { className: "soft", textContent: h.date ? `Council meeting ${day(h.date)}` : "Council meeting" })),
+    make("div", { className: "when" }, make("strong", { textContent: h.kind })),
+    make("div", { className: "wide" }, make("p", { textContent: h.text }), make("p", { className: "links" }, outside(h.url, "Agenda"))));
+}
+function watchPart() {
+  const { hits, cities, notYet, checked } = data.watch;
+  return [make("h2", { textContent: "On city agendas" }),
+    make("p", { className: "soft", textContent: `Checked once a day: ${cities.join(", ")}.${checked ? ` Last checked ${day(checked)}.` : " Not checked yet."} Not watched yet, so check by hand: ${Object.keys(notYet).join(", ")}.` }),
+    ...(hits.length ? hits.map(watchCard) : [empty("Nothing about cleaning contracts on these agendas yet.")]),
+    make("h2", { textContent: "Contracts" })];
+}
+
 const here = () => $("state").value;
 const inState = (b) => !here() || b.states.includes(here());
 const empty = (text) => make("p", { className: "card", textContent: text });
@@ -98,7 +113,7 @@ const PAGES = {
     $("title").textContent = "Orange County city contracts";
     $("about").textContent = `Who cleans city buildings near Aliso Viejo, what they're paid and when it ends. Read from city papers on ${day(checked)}.`;
     boxes([String(soon.length), "confirmed to end by June 30, 2027"], [rough(soon.reduce((sum, j) => sum + j.perYear, 0)), "a year, all together"]);
-    $("list").replaceChildren(...jobs.map(localCard), make("p", { className: "soft", textContent: `Nothing found yet for ${none.join(", ")}. A contract ending doesn't mean it will go out to bid, because cities often add more years. Call the city's purchasing office to ask.` }));
+    $("list").replaceChildren(...watchPart(), ...jobs.map(localCard), make("p", { className: "soft", textContent: `Nothing found yet for ${none.join(", ")}. A contract ending doesn't mean it will go out to bid, because cities often add more years. Call the city's purchasing office to ask.` }));
   },
   ending() {
     const list = data.ending.filter((c) => !here() || c.state === here());
